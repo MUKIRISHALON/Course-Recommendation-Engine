@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Add Grade{% endblock %}
+
+{% block content %}
+<h2>Add grade for {{ student.name }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Grade</button>
+</form>
+<a href="{% url 'recommender:student-detail' student.pk %}">Back to Student</a>
+{% endblock %}

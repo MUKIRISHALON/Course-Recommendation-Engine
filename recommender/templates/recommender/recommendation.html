@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Recommendation{% endblock %}
+
+{% block content %}
+<h2>Recommendation for {{ student.name }}</h2>
+{% if recommended_course %}
+  <p><strong>Recommended course:</strong> {{ recommended_course }}</p>
+{% else %}
+  <p>No strong recommendation detected based on current grades.</p>
+{% endif %}
+
+<a href="{% url 'recommender:student-detail' student.pk %}">Back to Student</a>
+{% endblock %}

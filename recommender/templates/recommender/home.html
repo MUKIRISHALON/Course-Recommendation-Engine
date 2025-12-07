@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - Course Recommendation Engine{% endblock %}
+
+{% block content %}
+
+<!-- ========================= -->
+<!-- HERO SECTION -->
+<!-- ========================= -->
+<section class="relative w-full h-[420px] md:h-[520px] overflow-hidden rounded-b-3xl">
+
+    <img src="{% static 'recommender/img/hero.jpg' %}"
+         class="absolute inset-0 w-full h-full object-cover brightness-75">
+
+    <div class="relative z-10 text-center text-white flex flex-col justify-center items-center h-full px-6">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-fadeInUp">Smart Course Recommendation Engine</h1>
+
+        <p class="text-lg md:text-xl max-w-2xl text-gray-200 animate-fadeIn delay-200">
+            Get intelligent course suggestions powered by academic performance analytics.
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'recommender:student-list' %}"
+               class="mt-8 inline-block bg-[#FFA700] text-[#284420] px-10 py-3 rounded-full font-semibold shadow hover:bg-[#e89a00] transition animate-fadeInUp delay-300">
+                Manage Students →
+            </a>
+        {% else %}
+            <div class="mt-8 space-x-4 animate-fadeInUp delay-300">
+                <a href="{% url 'recommender:login' %}"
+                   class="border border-white px-8 py-3 rounded-full font-semibold hover:bg-[#FFA700] hover:text-[#284420] transition">
+                    Login
+                </a>
+
+                <a href="{% url 'recommender:register' %}"
+                   class="bg-[#FFA700] text-[#284420] px-8 py-3 rounded-full font-semibold hover:bg-[#e89a00] transition">
+                    Register
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+
+
+<!-- ======================================= -->
+<!-- CATEGORY SECTION -->
+<!-- ======================================= -->
+<section class="py-20 bg-gradient-to-r from-white to-[#f8f8f8]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+    <!-- LEFT COLUMN -->
+    <div>
+        <h2 class="text-4xl font-bold text-[#284420] leading-snug mb-4">Find the right course for you</h2>
+
+        <p class="text-lg text-gray-700 mb-6">
+            Choose from over <span class="font-semibold">24,300 courses</span> and 
+            <span class="font-semibold">Learning Paths</span>.
+        </p>
+
+        <!-- Search Bar -->
+        <input id="tagSearch" 
+               type="text" 
+               placeholder="Search categories or search Google…"
+               class="w-full px-4 py-3 rounded-xl border border-gray-300 shadow-sm mb-6 focus:ring-2 focus:ring-[#FFA700] outline-none">
+
+        <!-- TAGS -->
+        <div id="tagsContainer" class="flex flex-wrap gap-3">
+            {% for tag in tags %}
+            <span 
+                class="tag-item px-4 py-2 bg-white border border-gray-300 rounded-full text-sm cursor-pointer shadow hover:bg-[#FFA700] hover:text-[#284420] transition">
+                {{ tag }}
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- RIGHT COLUMN IMAGE (STATIC) -->
+    <div class="flex justify-center">
+      <img 
+  src="{% static 'recommender/images/category2.jpg' %}" 
+  alt="Studying illustration" 
+  class="rounded-3xl shadow-2xl w-full max-w-md"
+/>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- SIMPLE ANIMATION STYLES -->
+<style>
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fadeInUp { animation: fadeInUp .8s ease-out forwards; }
+.animate-fadeIn { animation: fadeIn 1s ease-out forwards; }
+.delay-200 { animation-delay: .2s; }
+.delay-300 { animation-delay: .3s; }
+</style>
+
+
+
+<!-- TAG SEARCH + CLICK EVENT + GOOGLE SEARCH SUPPORT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const search = document.getElementById("tagSearch");
+    const tags = document.querySelectorAll(".tag-item");
+
+    /* Filter Tags */
+    search.addEventListener("keyup", (e) => {
+        const q = search.value.toLowerCase();
+
+        tags.forEach(tag => {
+            tag.style.display = tag.textContent.toLowerCase().includes(q) ? "inline-block" : "none";
+        });
+
+        /* Press Enter → Search Google */
+        if (e.key === "Enter" && q.trim() !== "") {
+            const query = encodeURIComponent(q);
+            window.open(`https://www.google.com/search?q=${query}+courses`, "_blank");
+        }
+    });
+
+    /* Clicking a tag fills the search bar */
+    tags.forEach(tag => {
+        tag.addEventListener("click", () => {
+            search.value = tag.textContent;
+            search.dispatchEvent(new Event("keyup"));
+        });
+    });
+});
+</script>
+
+
+
+
+<!-- ========================= -->
+<!-- FEATURES SECTION -->
+<!-- ========================= -->
+<section class="py-20 px-6 max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-center text-[#284420] mb-12">What You Can Do</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        <div class="bg-white shadow-lg p-10 rounded-2xl text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+            <i data-feather="user-plus" class="w-12 h-12 text-[#FFA700] mb-4"></i>
+            <h3 class="text-xl font-bold text-[#284420] mb-3">Add Students</h3>
+            <p class="text-gray-600">Register students and store their academic details easily.</p>
+        </div>
+
+        <div class="bg-white shadow-lg p-10 rounded-2xl text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+            <i data-feather="edit" class="w-12 h-12 text-[#FFA700] mb-4"></i>
+            <h3 class="text-xl font-bold text-[#284420] mb-3">Enter Grades</h3>
+            <p class="text-gray-600">Add and manage student performance data effortlessly.</p>
+        </div>
+
+        <div class="bg-white shadow-lg p-10 rounded-2xl text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+            <i data-feather="trending-up" class="w-12 h-12 text-[#FFA700] mb-4"></i>
+            <h3 class="text-xl font-bold text-[#284420] mb-3">Get Recommendations</h3>
+            <p class="text-gray-600">Receive personalized course guidance instantly.</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- CALL TO ACTION -->
+<section class="w-full bg-[#FFA700] text-[#284420] py-16 mt-10 px-6 rounded-xl text-center shadow-lg">
+    <h2 class="text-3xl font-extrabold mb-4">Ready to Start?</h2>
+    <p class="text-lg mb-6">Add your first student and let the system do the rest.</p>
+
+    <a href="{% url 'recommender:student-create' %}" class="bg-[#284420] text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-[#1e3318] transition shadow">
+        Add a Student
+    </a>
+</section>
+
+{% endblock %}

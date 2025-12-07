@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-lg mt-10">
+
+    <!-- Tabs -->
+    <div class="flex border-b mb-6">
+        <button id="tabLogin" class="w-1/2 py-3 text-lg font-semibold border-b-2 border-blue-700">
+            Login
+        </button>
+        <button id="tabRegister" class="w-1/2 py-3 text-lg font-semibold text-gray-500">
+            Register
+        </button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginSection">
+        <form method="POST" action="{% url 'recommender:login' %}" class="space-y-6">
+            {% csrf_token %}
+            {{ login_form.as_p }}
+
+            <button type="submit"
+                    class="w-full bg-blue-700 text-white py-3 rounded-xl font-semibold hover:bg-blue-800 shadow">
+                Login
+            </button>
+        </form>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerSection" class="hidden">
+        <form method="POST" action="{% url 'recommender:register' %}" class="space-y-6">
+            {% csrf_token %}
+            {{ signup_form.as_p }}
+
+            <button type="submit"
+                    class="w-full bg-green-700 text-white py-3 rounded-xl font-semibold hover:bg-green-800 shadow">
+                Register
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Simple Tabs Script -->
+<script>
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginSection = document.getElementById("loginSection");
+    const registerSection = document.getElementById("registerSection");
+
+    tabLogin.onclick = () => {
+        loginSection.classList.remove("hidden");
+        registerSection.classList.add("hidden");
+        tabLogin.classList.add("border-blue-700");
+        tabRegister.classList.remove("border-blue-700");
+        tabRegister.classList.add("text-gray-500");
+    };
+
+    tabRegister.onclick = () => {
+        loginSection.classList.add("hidden");
+        registerSection.classList.remove("hidden");
+        tabRegister.classList.add("border-blue-700");
+        tabLogin.classList.remove("border-blue-700");
+        tabLogin.classList.add("text-gray-500");
+    };
+</script>
+
+{% endblock %}
