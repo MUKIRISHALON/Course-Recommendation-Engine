@@ -37,13 +37,18 @@ class Unit(models.Model):
 # STUDENTS
 # -------------------------
 class Student(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="student", null=True, blank=True)
     name = models.CharField(max_length=150)
-    course = models.ForeignKey(Course, on_delete=models.SET_NULL, null=True, blank=True)
+    admission_number = models.CharField(max_length=50, null=True, blank=True)
+    course = models.ForeignKey(Course, on_delete=models.SET_NULL, null=True, blank=True, related_name="students")
     year = models.IntegerField(default=1)
 
     def __str__(self):
         return self.name
+
+    # Optional helper to get grades easily
+    def get_grades(self):
+        return self.grades.all()
 
 # -------------------------
 # GRADES

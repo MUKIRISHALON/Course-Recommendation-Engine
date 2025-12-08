@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}M-Pesa Payment{% endblock %}
+
+{% block content %}
+
+<!-- PAYMENT SECTION -->
+<section class="w-full flex justify-center py-16 bg-gray-50">
+    <div class="w-full max-w-md bg-white shadow-lg rounded-2xl p-8">
+
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Complete Your Payment</h2>
+            <p class="text-gray-500 mt-1">Pay securely via M-Pesa STK Push</p>
+        </div>
+
+        <!-- Display messages -->
+        {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+            <div class="p-3 rounded-md text-gray-800 bg-yellow-100 border border-yellow-300 mb-2">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Payment Form -->
+        <form method="POST" action="{% url 'recommender:initiate_payment' %}">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="phone" class="block text-gray-700 font-medium mb-1">Phone Number</label>
+                <input type="text"
+                       id="phone"
+                       name="phone"
+                       placeholder="2547XXXXXXXX"
+                       required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+            </div>
+
+            <div class="mb-4">
+                <label for="amount" class="block text-gray-700 font-medium mb-1">Amount (KES)</label>
+                <input type="number"
+                       id="amount"
+                       name="amount"
+                       placeholder="100"
+                       required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3 bg-green-600 hover:bg-green-700 transition text-white font-semibold rounded-lg">
+                Pay Now
+            </button>
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

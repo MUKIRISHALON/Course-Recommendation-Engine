@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto py-12 px-6">
+
+    <h1 class="text-3xl font-bold mb-6">Admin Dashboard</h1>
+
+    <!-- STUDENTS LIST -->
+    <div class="mb-12">
+        <h2 class="text-2xl font-semibold mb-4">All Students</h2>
+        {% if students %}
+        <table class="w-full border-collapse border border-gray-300">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="border border-gray-300 px-4 py-2">Name</th>
+                    <th class="border border-gray-300 px-4 py-2">Course</th>
+                    <th class="border border-gray-300 px-4 py-2">Year</th>
+                    <th class="border border-gray-300 px-4 py-2">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td class="border border-gray-300 px-4 py-2">{{ student.name }}</td>
+                    <td class="border border-gray-300 px-4 py-2">{{ student.course }}</td>
+                    <td class="border border-gray-300 px-4 py-2">{{ student.year }}</td>
+                    <td class="border border-gray-300 px-4 py-2">
+                        <a href="{% url 'recommender:student-detail' student.pk %}" class="text-blue-500 hover:underline">View</a> |
+                        <a href="{% url 'recommender:student-update' student.pk %}" class="text-green-500 hover:underline">Edit</a> |
+                        <a href="{% url 'recommender:student-delete' student.pk %}" class="text-red-500 hover:underline">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No students found.</p>
+        {% endif %}
+    </div>
+
+    <!-- OPTIONAL: ADD NEW STUDENT BUTTON -->
+    <div class="mt-6">
+        <a href="{% url 'recommender:student-create' %}" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 font-semibold">Add New Student</a>
+    </div>
+
+</section>
+{% endblock %}

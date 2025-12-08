@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Member Dashboard - {{ user.username }}{% endblock %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto py-12 px-6">
+
+    <h1 class="text-3xl font-bold mb-6">Welcome, {{ user.username }}</h1>
+
+    <!-- MEMBER INFO -->
+    <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Profile Information</h2>
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <p><strong>Full Name:</strong> {{ user.get_full_name|default:user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+        </div>
+    </div>
+
+    <!-- GRADES (if member has related grades) -->
+    {% if grades %}
+    <div class="mb-12">
+        <h2 class="text-2xl font-semibold mb-4">Your Grades</h2>
+        <table class="w-full border-collapse border border-gray-300">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="border border-gray-300 px-4 py-2">Unit</th>
+                    <th class="border border-gray-300 px-4 py-2">Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for grade in grades %}
+                <tr>
+                    <td class="border border-gray-300 px-4 py-2">{{ grade.unit.title }}</td>
+                    <td class="border border-gray-300 px-4 py-2">{{ grade.grade }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <!-- RECOMMENDATIONS -->
+    {% if recommended_units %}
+    <div>
+        <h2 class="text-2xl font-semibold mb-4">Recommended Courses</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for unit in recommended_units %}
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-bold mb-2">{{ unit.title }}</h3>
+                <p class="text-gray-700">{{ unit.description|default:"No description available." }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

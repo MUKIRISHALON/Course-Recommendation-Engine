@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Payment Error{% endblock %}
+
+{% block content %}
+<div style="
+    max-width: 500px; margin: 60px auto; background: #ffffff;
+    padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+">
+    
+    <h2 style="text-align:center; color:#ff3b3f; font-weight:700;">Payment Failed</h2>
+    <p style="text-align:center; margin-top:10px;">
+        Oops! Something went wrong while processing your payment.
+    </p>
+
+    <div style="
+        margin-top: 20px; background:#fff5f5; border-left:5px solid #ff3b3f;
+        padding:15px; border-radius:10px;
+    ">
+        <p><strong>Error Message:</strong></p>
+        <p>{{ error }}</p>
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+        <a href="{% url 'recommender:initiate_payment' %}" 
+           style="background:#ff3b3f; color:white; padding:12px 20px; 
+                  border-radius:8px; text-decoration:none; font-weight:600;">
+            Try Again
+        </a>
+    </div>
+</div>
+{% endblock %}

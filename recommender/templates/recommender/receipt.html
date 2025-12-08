@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Receipt{% endblock %}
+
+{% block content %}
+<div style="
+    max-width: 550px; margin: 60px auto; background: #ffffff;
+    padding: 30px; border-radius: 10px; border: 1px solid #e5e5e5;
+">
+    
+    <h2 style="text-align:center; font-weight:700;">M-Pesa Payment Receipt</h2>
+
+    <hr style="margin:20px 0;">
+
+    <p><strong>Receipt Number:</strong> {{ receipt_number }}</p>
+    <p><strong>Date:</strong> {{ date }}</p>
+    <p><strong>Phone:</strong> {{ phone }}</p>
+    <p><strong>Amount:</strong> KES {{ amount }}</p>
+    <p><strong>Transaction Status:</strong> {{ status }}</p>
+
+    <hr style="margin:20px 0;">
+
+    <p style="font-size:13px; text-align:center; color:gray;">
+        This is an automatically generated M-Pesa receipt.
+    </p>
+
+    <div style="text-align:center; margin-top:25px;">
+        <a href="{% url 'recommender:home' %}" 
+           style="background:#4CAF50; color:white; padding:12px 20px; 
+                  border-radius:8px; text-decoration:none; font-weight:600;">
+            Done
+        </a>
+    </div>
+</div>
+{% endblock %}

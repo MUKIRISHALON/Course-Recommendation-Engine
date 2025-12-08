@@ -18,6 +18,12 @@ urlpatterns = [
     path("register/", views.register_view, name="register"),
 
     # -------------------------
+    # DASHBOARDS
+    # -------------------------
+    path("dashboard/student/", views.student_dashboard, name="student-dashboard"),
+    path("dashboard/admin/", views.admin_dashboard, name="admin-dashboard"),
+
+    # -------------------------
     # STUDENTS (ADMIN ONLY)
     # -------------------------
     path("students/", views.StudentList.as_view(), name="student-list"),
@@ -35,4 +41,10 @@ urlpatterns = [
     # RECOMMENDATION
     # -------------------------
     path("students/<int:student_pk>/recommend/", views.recommend, name="recommend"),
+
+    # -------------------------
+    # M-PESA PAYMENT
+    # -------------------------
+    path("pay/", views.initiate_payment, name="initiate_payment"),
+    path("callback/", views.payment_callback, name="payment_callback"),
 ]

@@ -1,12 +1,17 @@
 from pathlib import Path
 
+# -----------------------------
+# BASE CONFIGURATION
+# -----------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "your-secret-key"
 DEBUG = True
 ALLOWED_HOSTS = []
 
-# Installed apps
+# -----------------------------
+# INSTALLED APPS
+# -----------------------------
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -17,6 +22,9 @@ INSTALLED_APPS = [
     "recommender",
 ]
 
+# -----------------------------
+# MIDDLEWARE
+# -----------------------------
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -27,12 +35,15 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# -----------------------------
+# URLS & TEMPLATES
+# -----------------------------
 ROOT_URLCONF = "courserec.urls"
 
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],  # project-wide templates folder
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -47,7 +58,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "courserec.wsgi.application"
 
-# Database
+# -----------------------------
+# DATABASE
+# -----------------------------
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -55,7 +68,9 @@ DATABASES = {
     }
 }
 
-# Password validation
+# -----------------------------
+# PASSWORD VALIDATION
+# -----------------------------
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -63,18 +78,33 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# Internationalization
+# -----------------------------
+# INTERNATIONALIZATION
+# -----------------------------
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+TIME_ZONE = "Africa/Nairobi"
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
 
-# Static files
+# -----------------------------
+# STATIC FILES
+# -----------------------------
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "recommender" / "static"]
 
-# Authentication redirects
-LOGIN_REDIRECT_URL = "recommender:student-list"
+# -----------------------------
+# AUTHENTICATION REDIRECTS
+# -----------------------------
+LOGIN_REDIRECT_URL = "recommender:student-dashboard"
 LOGIN_URL = "recommender:login"
 LOGOUT_REDIRECT_URL = "recommender:login"
+
+# -----------------------------
+# M-PESA / DARAJA CONFIGURATION
+# -----------------------------
+MPESA_CONSUMER_KEY = "2zdbG4KxPDyE8Jq0956DlVDGd6TuC4iCCnG2xqdJD0nvUknb"
+MPESA_CONSUMER_SECRET = "zJAQQMl76Ao9RLRrz73I36hffGTvRQ1if0Vcf6bVJkjz1fLL7Q4gacyv6dbYZARG"
+MPESA_SHORTCODE = "174379"
+MPESA_PASSKEY = "bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919"
+MPESA_CALLBACK_URL = "https://your-ngrok-url.ngrok-free.dev/mpesa/callback/"

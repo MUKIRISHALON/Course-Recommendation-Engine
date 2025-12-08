@@ -8,10 +8,18 @@
 
     <h1 class="text-3xl font-bold mb-6">Welcome, {{ student.name }}</h1>
 
+    <!-- PAYMENT CTA -->
+    <div class="mb-6">
+        <a href="{% url 'recommender:initiate_payment' %}" class="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+            <i class="bi bi-credit-card-2-front"></i>
+            Make a Payment
+        </a>
+    </div>
+
     <!-- GRADES -->
     <div class="mb-12">
         <h2 class="text-2xl font-semibold mb-4">Your Grades</h2>
-        {% if grades %}
+        {% if student.grade_set.all %}
         <table class="w-full border-collapse border border-gray-300">
             <thead>
                 <tr class="bg-gray-200">
@@ -20,7 +28,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for grade in grades %}
+                {% for grade in student.grade_set.all %}
                 <tr>
                     <td class="border border-gray-300 px-4 py-2">{{ grade.unit.name }}</td>
                     <td class="border border-gray-300 px-4 py-2">{{ grade.grade }}</td>
@@ -36,6 +44,7 @@
     <!-- RECOMMENDATIONS -->
     <div>
         <h2 class="text-2xl font-semibold mb-4">Recommended Courses</h2>
+        {% if recommended_units %}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {% for unit in recommended_units %}
             <div class="bg-white p-6 rounded-xl shadow-lg">
@@ -44,6 +53,9 @@
             </div>
             {% endfor %}
         </div>
+        {% else %}
+            <p>No recommendations available yet.</p>
+        {% endif %}
     </div>
 
 </section>

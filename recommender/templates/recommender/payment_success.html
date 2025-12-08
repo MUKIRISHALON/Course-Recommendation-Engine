@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Payment Successful{% endblock %}
+
+{% block content %}
+<div style="
+    max-width: 500px; margin: 60px auto; background: #ffffff;
+    padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+">
+    
+    <h2 style="text-align:center; color:#4CAF50; font-weight:700;">Payment Successful</h2>
+    <p style="text-align:center; margin-top:10px;">
+        Thank you! Your payment has been processed successfully.
+    </p>
+
+    <div style="
+        margin-top: 20px; background:#f6fff6; border-left:5px solid #4CAF50;
+        padding:15px; border-radius:10px;
+    ">
+
+        <p><strong>Transaction ID:</strong> {{ checkout_request_id }}</p>
+        <p><strong>Amount Paid:</strong> KES {{ amount }}</p>
+        <p><strong>Phone:</strong> {{ phone }}</p>
+        <p><strong>Date:</strong> {{ date }}</p>
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+        <a href="{% url 'recommender:home' %}" 
+           style="background:#4CAF50; color:white; padding:12px 20px; 
+                  border-radius:8px; text-decoration:none; font-weight:600;">
+            Go Back Home
+        </a>
+    </div>
+</div>
+{% endblock %}
